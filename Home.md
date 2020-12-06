@@ -17,12 +17,8 @@ Support of any other system can be added by implementing constructor and two fun
 
 ## Initialisation ##
 
-```
-#!c#
-
-var SW = new SqlWorker.MsSqlWorker("<server>", "<database>"); // connecting using windows authentification
-var sw2 = new SqlWorker.MsSqlWorker("<server>", "<database>", "login", "password"); // connecting using sql server authentification
-```
+    await using var SW = new SqlWorker.MsSqlWorker("<server>", "<database>"); // connecting using windows authentification
+    await using var sw2 = new SqlWorker.MsSqlWorker("<server>", "<database>", "login", "password"); // connecting using sql server authentification
 
 ## Simple select and getting a collection of anonymous type ##
 
