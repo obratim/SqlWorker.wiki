@@ -17,13 +17,14 @@ Support of any other system can be added by implementing constructor and two fun
 
 ## Initialisation ##
 
-    await using var SW = new SqlWorker.MsSqlWorker("<server>", "<database>"); // connecting using windows authentification
-    await using var sw2 = new SqlWorker.MsSqlWorker("<server>", "<database>", "login", "password"); // connecting using sql server authentification
+```c#
+await using var SW = new SqlWorker.MsSqlWorker("<server>", "<database>"); // connecting using windows authentification
+await using var sw2 = new SqlWorker.MsSqlWorker("<server>", "<database>", "login", "password"); // connecting using sql server authentification
+```
 
 ## Simple select and getting a collection of anonymous type ##
 
 ```c#
-
 var dataIEnumerable = SW.Query(@"
     select id, name, comment
     from <table>",
@@ -42,9 +43,7 @@ var dataArray = dataIEnumerable.ToArray();
 
 ## Query with arguments ##
 
-```
-#!c#
-
+```c#
 // query with a single parameter
 var data1 = SW.Query(@"
     select id, name, comment
@@ -89,8 +88,7 @@ parameters can be specified as:
 
 ## Getting data from stored procedure ##
 
-```
-#!c#
+```c#
 var data3 = SW.Query("<stored procedure>",
     dr => new
     {
@@ -109,9 +107,7 @@ var data3 = SW.Query("<stored procedure>",
 
 ## Execute non-query request ##
 
-```
-#!c#
-
+```c#
 sw.Exec(
     "delete from unit_hostel.place where id = @pid",
     new SWParameters { { "pid", id } }
@@ -120,9 +116,7 @@ sw.Exec(
 
 ## Insert ##
 
-```
-#!c#
-
+```c#
 void RoomAdd(Room room)
 {
     sw.InsertValues("unit_hostel.room", // table name (optionally with schema name)
@@ -142,9 +136,7 @@ void RoomAdd(Room room)
 
 ## Update ##
 
-```
-#!c#
-
+```c#
 public ActionResult FlatEdit(Flat flat)
 {
     sw.UpdateValues("unit_hostel.flat", // table name
@@ -165,9 +157,7 @@ public ActionResult FlatEdit(Flat flat)
 
 suppose, we have large JSON file: `'[ [ <id>, <last_name>, <first_name>, <birthday> ], ... ]'`
 
-```
-#!c#
-
+```c#
 using (var jsonReader = new Newtonsoft.Json.JsonTextReader(streamReader))
 {
     var ins_id = Guid.NewGuid();
@@ -190,9 +180,7 @@ using (var jsonReader = new Newtonsoft.Json.JsonTextReader(streamReader))
 
 ## Getting output parameter from stored procedure ##
 
-```
-#!c#
-
+```c#
 var parametersRaw = (MsSqlWorker.DbParametersConstructor) new SqlWorker.SWParameters
 {
     { "foo", "bar" },
