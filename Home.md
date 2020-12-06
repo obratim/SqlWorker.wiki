@@ -22,8 +22,7 @@ Support of any other system can be added by implementing constructor and two fun
 
 ## Simple select and getting a collection of anonymous type ##
 
-```
-#!c#
+```c#
 
 var dataIEnumerable = SW.Query(@"
     select id, name, comment
