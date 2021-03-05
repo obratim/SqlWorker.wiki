@@ -114,45 +114,6 @@ sw.Exec(
 );
 ```
 
-## Insert ##
-
-```c#
-void RoomAdd(Room room)
-{
-    sw.InsertValues("unit_hostel.room", // table name (optionally with schema name)
-    new SWParameters
-    {
-        { "flat_id", room.FlatId }, // attribute values
-        { "room_index", room.RoomIndex },
-        { "area", room.Area },
-        { "room_category", room.room_category },
-        { "room_category_description", room.room_category_description },
-        { "is_reside", room.IsReside }
-    });
-}
-// parameter's names must be equal to table's columns
-
-```
-
-## Update ##
-
-```c#
-public ActionResult FlatEdit(Flat flat)
-{
-    sw.UpdateValues("unit_hostel.flat", // table name
-        new SWParameters
-        { // values to update
-            { "number", flat.Number },
-            { "floor_n", flat.FloorN },
-            { "subdepartment", flat.SubDepartment },
-            { "flat_category", flat.flat_category },
-            { "flat_category_description", flat.flat_category_description },
-        },
-        new SWParameters { { "id", flat.Id } } // condition
-    );
-}
-```
-
 ## Bulk insert ##
 
 suppose, we have large JSON file: `'[ [ <id>, <last_name>, <first_name>, <birthday> ], ... ]'`
