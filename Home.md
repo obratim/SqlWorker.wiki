@@ -142,7 +142,7 @@ using (var jsonReader = new Newtonsoft.Json.JsonTextReader(streamReader))
 ## Getting output parameter from stored procedure ##
 
 ```c#
-var parametersRaw = (MsSqlWorker.DbParametersConstructor) new SqlWorker.SWParameters
+DbParametersConstructor parametersRaw = new SqlWorker.SWParameters
 {
     { "foo", "bar" },
     { "backvalue", 0, DbType.Int32, System.Data.ParameterDirection.Output }
